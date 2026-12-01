@@ -14,13 +14,14 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     @Override
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
+        var heap = state.getHeap();
 
         if (!symTable.isDefined(varName))
             throw new StatementException("readFile: variable " + varName + " is not declared");
         if (!(symTable.lookup(varName).getType() instanceof IntType))
             throw new StatementException("readFile: variable " + varName + " is not of type int");
 
-        if (!(exp.eval(symTable) instanceof StringValue fileName))
+        if (!(exp.eval(symTable, heap) instanceof StringValue fileName))
             throw new StatementException("readFile: " + exp + " is not a string");
 
         var fileTable = state.getFileTable();

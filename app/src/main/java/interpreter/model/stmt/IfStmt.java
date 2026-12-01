@@ -10,7 +10,7 @@ import interpreter.model.value.IValue;
 public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt{
     @Override
     public PrgState execute(PrgState state) throws MyException {
-        IValue result = cond.eval(state.getSymTable());
+        IValue result = cond.eval(state.getSymTable(), state.getHeap());
 
         if(!(result instanceof BoolValue(boolean condition))){
             throw new StatementException("Conditional expression is not a boolean.");

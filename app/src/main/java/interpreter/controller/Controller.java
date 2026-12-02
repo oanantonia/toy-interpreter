@@ -7,8 +7,7 @@ import interpreter.model.adt.IStack;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
-import static interpreter.controller.GarbageCollector.getAddrFromSymTable;
-import static interpreter.controller.GarbageCollector.unsafeGarbageCollector;
+import static interpreter.controller.GarbageCollector.*;
 
 public record Controller(IRepository repo, boolean displayFlag) {
     private void display(PrgState state) {
@@ -34,7 +33,7 @@ public record Controller(IRepository repo, boolean displayFlag) {
         while (!prg.getExeStack().isEmpty()) {
             oneStep(prg);
             repo.logPrgStateExec();
-            prg.getHeap().setContent(unsafeGarbageCollector(
+            prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()));
             repo.logPrgStateExec();

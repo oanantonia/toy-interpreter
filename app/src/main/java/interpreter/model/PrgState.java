@@ -85,7 +85,7 @@ public class PrgState {
         fileTable.toMap().keySet().forEach(f -> sb.append(f.val()).append('\n'));
         sb.append("Heap:\n");
         new TreeMap<>(heap.getContent()).forEach((addr, val) ->
-                sb.append("  ").append(addr).append(" --> ").append(val).append("\n")
+                sb.append(addr).append(" --> ").append(val).append("\n")
         );
         return sb.toString();
     }
@@ -95,7 +95,8 @@ public class PrgState {
         return "\nExecution Stack:\n" + exeStack.toString() + "\n" +
                 "Symbol Table:\n" + symTable.toString() + "\n" +
                 "Output List:\n" + out.toString() + "\n" +
-                "File Table:\n" + fileTable.toString() + "\n";
+                "File Table:\n" + fileTable.toString() + "\n" +
+                "Heap:\n" + heap + "\n";
     }
 }
 

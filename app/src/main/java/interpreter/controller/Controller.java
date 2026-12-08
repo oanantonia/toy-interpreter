@@ -24,7 +24,8 @@ public record Controller(IRepository repo, boolean displayFlag) {
         }
 
         IStmt crtStmt = stk.pop();
-        return crtStmt.execute(state);
+        crtStmt.execute(state);
+        return state;
     }
 
     public void allStep() throws MyException {

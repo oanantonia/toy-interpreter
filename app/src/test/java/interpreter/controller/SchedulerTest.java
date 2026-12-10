@@ -9,6 +9,7 @@ import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
 import interpreter.repository.Repository;
+import interpreter.view.Examples;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -33,36 +34,7 @@ class SchedulerTest {
 
     @Test
     void ex11ProducesExpectedHeapAndOutput(@TempDir Path tempDir) throws Exception {
-        IStmt ex11 = new CompStmt(
-                new VarDeclStmt("v", new IntType()),
-                new CompStmt(
-                        new VarDeclStmt("a", new RefType(new IntType())),
-                        new CompStmt(
-                                new AssignStmt("v", new ValueExp(new IntValue(10))),
-                                new CompStmt(
-                                        new NewStmt("a", new ValueExp(new IntValue(22))),
-                                        new CompStmt(
-                                                new ForkStmt(new CompStmt(
-                                                        new WriteHeapStmt("a", new ValueExp(new IntValue(30))),
-                                                        new CompStmt(
-                                                                new AssignStmt("v", new ValueExp(new IntValue(32))),
-                                                                new CompStmt(
-                                                                        new PrintStmt(new VarExp("v")),
-                                                                        new PrintStmt(new ReadHeapExp(new VarExp("a")))
-                                                                )
-                                                        )
-                                                )),
-                                                new CompStmt(
-                                                        new PrintStmt(new VarExp("v")),
-                                                        new PrintStmt(new ReadHeapExp(new VarExp("a")))
-                                                )
-                                        )
-                                )
-                        )
-                )
-        );
-
-        PrgState prg = PrgState.of(ex11);
+        PrgState prg = PrgState.of(Examples.EX11);
         var repo = new Repository(prg, tempDir.resolve("ex11.txt").toString());
         var ctrl = new Controller(repo, false);
         ctrl.allStep();

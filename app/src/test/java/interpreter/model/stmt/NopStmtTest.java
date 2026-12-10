@@ -26,4 +26,9 @@ class NopStmtTest {
         assertEquals(new IntValue(5), state.getSymTable().lookup("v"));
         assertEquals(0, state.getOut().size());
     }
+
+    @Test
+    void executeReturnsEmptyOptional() throws MyException {
+        assertTrue(new NopStmt().execute(state).isEmpty());
+    }
 }

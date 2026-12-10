@@ -73,4 +73,24 @@ class SchedulerTest {
                 prg.getOut().toList()
         );
     }
+
+    @Test
+    void gcKeepsHeapReachableOnlyFromChild(@TempDir Path tempDir) throws Exception {
+        IStmt prg = new CompStmt(
+                new ForkStmt(new CompStmt(
+                        new VarDeclStmt("b", new RefType(new IntType())),
+                        new CompStmt(
+                                new NewStmt("b", new ValueExp(new IntValue(7))),
+                                new PrintStmt(new ReadHeapExp(new VarExp("b")))))),
+                new CompStmt(
+                        new VarDeclStmt("x", new IntType()),
+                        new CompStmt(
+                                new AssignStmt("x", new ValueExp(new IntValue(1))),
+                                new AssignStmt("x", new ValueExp(new IntValue(2))))));
+
+        PrgState s = PrgState.of(prg);
+        new Controller(new Repository(s, tempDir.resolve("gc.txt").toString()), false).allStep();
+
+        assertEquals(List.of(new IntValue(7)), s.getOut().toList());
+    }
 }

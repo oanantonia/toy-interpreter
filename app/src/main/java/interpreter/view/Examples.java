@@ -122,4 +122,58 @@ public final class Examples {
                     )
             )
     );
+
+    public static final IStmt BAD_EX1 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new AssignStmt("v", new ValueExp(new BoolValue(true)))
+    );
+
+    public static final IStmt BAD_EX2 = new CompStmt(
+            new VarDeclStmt("a", new RefType(new IntType())),
+            new NewStmt("a", new ValueExp(new BoolValue(true)))
+    );
+
+    public static final IStmt BAD_EX3 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new WhileStmt(new VarExp("v"), new PrintStmt(new VarExp("v")))
+    );
+
+    public static final IStmt BAD_EX4 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new PrintStmt(new ReadHeapExp(new VarExp("v")))
+    );
+
+    public static final IStmt BAD_EX5 = new CompStmt(
+            new VarDeclStmt("c", new BoolType()),
+            new CompStmt(
+                    new AssignStmt("c", new ValueExp(new BoolValue(true))),
+                    new CompStmt(
+                            new IfStmt(
+                                    new VarExp("c"),
+                                    new VarDeclStmt("x", new IntType()),
+                                    new VarDeclStmt("x", new IntType())
+                            ),
+                            new PrintStmt(new VarExp("x"))
+                    )
+            )
+    );
+
+    public static final IStmt BAD_EX6 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new CompStmt(
+                    new ForkStmt(new VarDeclStmt("w", new IntType())),
+                    new PrintStmt(new VarExp("w"))
+            )
+    );
+
+    public static final IStmt BAD_EX7 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new IfStmt(
+                    new RelationalExp(RelOp.LT, new VarExp("v"), new ValueExp(new IntValue(1))),
+                    new PrintStmt(new VarExp("v")),
+                    new PrintStmt(new ArithExp(ArithOp.ADD,
+                            new ValueExp(new BoolValue(true)),
+                            new ValueExp(new IntValue(1))))
+            )
+    );
 }
